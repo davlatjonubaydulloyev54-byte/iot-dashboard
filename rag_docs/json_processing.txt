@@ -1,0 +1,1 @@
+JSON data processing uses json.loads and json.dumps, validates payload types and required fields, and catches json.JSONDecodeError on malformed payloads.

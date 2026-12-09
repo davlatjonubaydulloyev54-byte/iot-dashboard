@@ -1,0 +1,1 @@
+Automated software testing with pytest tests payload parsing, sensor storage, malformed messages, unknown topics, Flask routes, and JSON API without a live broker.

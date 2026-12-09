@@ -1,0 +1,1 @@
+Flask web application defines routes, returns HTML dashboard or JSON API responses, and runs on a configurable host and port.

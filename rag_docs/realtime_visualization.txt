@@ -1,0 +1,1 @@
+Real-time web data visualization updates browser dashboard without manual page refresh using periodic JSON API polling, Server-Sent Events, or WebSockets.

@@ -1,0 +1,1 @@
+Concurrent execution and thread safety protect shared sensor state accessed by MQTT network thread and Flask request threads using threading.Lock.
