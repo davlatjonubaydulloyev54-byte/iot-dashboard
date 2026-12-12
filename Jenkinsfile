@@ -1,14 +1,19 @@
 pipeline {
     agent any
     stages {
-        stage("Test") {
+        stage('Checkout') {
             steps {
-                bat "pytest -v"
+                checkout scm
             }
         }
-        stage("Docker Build") {
+        stage('Test') {
             steps {
-                bat "docker build -t iot-dashboard:v1 ."
+                sh 'python3 -m pytest -q || pytest -q'
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t iot-dashboard:latest .'
             }
         }
     }
