@@ -4,11 +4,11 @@ from datetime import datetime, timezone
 from flask import Flask, jsonify, render_template_string
 import paho.mqtt.client as mqtt
 
-BROKER_HOST = "192.168.232.253"
+BROKER_HOST = "host.docker.internal"
 BROKER_PORT = 1883
 TOPICS = ["arduino/thermo", "arduino/distance", "arduino/knob", "arduino/movement", "arduino/buttons"]
 
-HTML_PAGE = """^<!doctype html^>^<html lang="en"^>^<head^>^<meta charset="utf-8"^>^<title^>Arduino MQTT Dashboard^</title^>^</head^>^<body^>^<h2^>Real-Time IoT Monitoring Dashboard^</h2^>^<div id="status"^>Connecting...^</div^>^<pre id="out"^>^</pre^>^<script^>async function refresh(^){const r=await fetch('/api/sensors'^);const d=await r.json(^);document.getElementById('status'^).textContent='Connected: '+d.connected+' | Broker: '+d.broker+':'+d.port+' | Note: '+(d.last_error||'OK'^);document.getElementById('out'^).textContent=JSON.stringify(d.sensors,null,2^);}refresh(^);setInterval(refresh,1500^);^</script^>^</body^>^</html^>"""
+HTML_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Arduino MQTT Dashboard</title></head><body><h2>Real-Time IoT Monitoring Dashboard</h2><div id="status">Connecting...</div><pre id="out"></pre><script>async function refresh(){const r=await fetch('/api/sensors');const d=await r.json();document.getElementById('status').textContent='Connected: '+d.connected+' | Broker: '+d.broker+':'+d.port+' | Note: '+(d.last_error||'OK');document.getElementById('out').textContent=JSON.stringify(d.sensors,null,2);}refresh();setInterval(refresh,1500);</script></body></html>"""
 
 class SensorStore:
     def __init__(self, topics, broker=BROKER_HOST, port=BROKER_PORT):
